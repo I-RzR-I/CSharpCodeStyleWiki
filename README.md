@@ -1,6 +1,12 @@
 # C# Code Style Wiki
 
-**Baseline:** C# 14 / .NET 10 · **Levels:** [DO · DO NOT · CONSIDER · AVOID](#rule-levels)
+**Baseline:** C# 14 / .NET 10 · **Levels:** [DO · DO NOT · CONSIDER · AVOID](#rule-levels)  
+
+[![Pages](https://github.com/I-RzR-I/CSharpCodeStyleWiki/actions/workflows/pages.yml/badge.svg)](https://github.com/I-RzR-I/CSharpCodeStyleWiki/actions/workflows/pages.yml)
+[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp)](https://learn.microsoft.com/dotnet/csharp/)
+[![License](https://img.shields.io/github/license/I-RzR-I/CSharpCodeStyleWiki)](https://github.com/I-RzR-I/CSharpCodeStyleWiki/blob/main/LICENSE)
+[![Site](https://img.shields.io/badge/docs-website-blue)](https://i-rzr-i.github.io/CSharpCodeStyleWiki/)
 
 ## Purpose and baseline
 
