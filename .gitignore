@@ -1,0 +1,10 @@
+# build output and staging copy, in case a build is run inside the repo (CI and the local script build elsewhere)
+site/
+build-docs/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
+.idea/

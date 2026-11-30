@@ -1,0 +1,171 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.md"
+      - ".order"
+      - "mkdocs.yml"
+      - "assets/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MKDOCS_IMAGE: squidfunk/mkdocs-material:9.8.2@sha256:fd13d78a4b1da637405c0336c9f0a4e0594b59271df106bd9cd64cae56cd1f38
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Stage pages listed in .order and the fixed files of assets/ (config/ and .order stay out)
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/mkdocs"
+          mkdir -p "$stage/build-docs" "$stage/site"
+          cp -- mkdocs.yml "$stage/"
+          while IFS= read -r name || [ -n "$name" ]; do
+            name="${name%$'\r'}"
+            name="${name#$'\xEF\xBB\xBF'}"
+            if [ -z "$name" ]; then continue; fi
+            if ! [[ "$name" =~ ^[A-Za-z0-9._-]+$ ]]; then
+              echo "unexpected page name in .order: $name" >&2
+              exit 1
+            fi
+            cp -- "$name.md" "$stage/build-docs/"
+          done < .order
+          ls -1 "$stage/build-docs"
+          # assets/: fixed names (same list and order as tools/build-site.ps1), plain folder,
+          # regular files only, nothing else in the folder, size cap, static SVG content only
+          if [ -L assets ] || [ ! -d assets ]; then
+            echo "assets must be a plain folder" >&2
+            exit 1
+          fi
+          shopt -s nullglob dotglob
+          for f in assets/*; do
+            case "${f#assets/}" in
+              logo.svg|favicon.svg) ;;
+              *) printf 'unexpected entry in assets/: %q\n' "${f#assets/}" >&2; exit 1 ;;
+            esac
+          done
+          shopt -u nullglob dotglob
+          mkdir -p "$stage/build-docs/assets"
+          for name in logo.svg favicon.svg; do
+            if [ -L "assets/$name" ] || [ ! -f "assets/$name" ]; then
+              echo "assets/$name is missing or not a regular file" >&2
+              exit 1
+            fi
+            if ! [ "$(wc -c < "assets/$name")" -le 8192 ]; then
+              echo "assets/$name is larger than 8192 bytes" >&2
+              exit 1
+            fi
+            cp -- "assets/$name" "$stage/build-docs/assets/"
+          done
+          if ! [ "$(ls -A "$stage/build-docs/assets" | wc -l)" -eq 2 ]; then
+            echo "staged asset count is not 2" >&2
+            exit 1
+          fi
+          svg_deny=(
+            '<script'
+            '<foreignobject'
+            '<!'
+            '<\?'
+            '(^|[^a-z0-9_-])on[a-z]+[[:space:]]*='
+            '(javascript|vbscript|data)[[:space:]]*:'
+            'href[[:space:]]*=[[:space:]]*.[^#]'
+            'url[[:space:]]*\('
+            '@import|@font-face|expression[[:space:]]*\('
+            '<(a|set|animate[a-z]*|image|img|iframe|embed|object|feimage|audio|video|canvas|link|meta|base|handler|listener|style|metadata)([[:space:]/>]|$)'
+            'xmlns:|xlink:|xml:base|sodipodi|inkscape|rdf:'
+            '[&\]'
+            '//'
+            'style[[:space:]]*='
+            'image-set|image[[:space:]]*\(|cross-fade|src[[:space:]]*\('
+          )
+          for name in logo.svg favicon.svg; do
+            f="$stage/build-docs/assets/$name"
+            if ! [ "$(LC_ALL=C tr -d '\011\012\040-\176' < "$f" | wc -c)" -eq 0 ]; then
+              echo "assets/$name has bytes other than printable ASCII, tab and LF" >&2
+              exit 1
+            fi
+            if [ "$(head -c 4 "$f")" != "<svg" ] ||
+               [ "$(tail -c 7 "$f" | od -An -tx1 | tr -d ' \n')" != "3c2f7376673e0a" ] ||
+               ! [ "$(grep -oi '<svg' "$f" | wc -l)" -eq 1 ] ||
+               ! grep -q 'viewBox="' "$f" ||
+               ! grep -q 'xmlns="http://www.w3.org/2000/svg"' "$f"; then
+              echo "assets/$name must start with <svg, end with </svg> and LF, and hold one <svg with xmlns and viewBox" >&2
+              exit 1
+            fi
+            t="$(tr '\n\t' '  ' < "$f" | sed -E 's#xmlns="http://www\.w3\.org/2000/svg"##g; s/url\(#[A-Za-z0-9_-]+\)//g')"
+            for p in "${svg_deny[@]}"; do
+              rc=0; grep -Eiq -e "$p" <<< "$t" || rc=$?
+              if [ "$rc" -ne 1 ]; then
+                echo "assets/$name: disallowed SVG content or check error (pattern $p, grep rc $rc)" >&2
+                exit 1
+              fi
+            done
+            rc=0; grep -Eiq -e '(javascript|vbscript|data):' <<< "$(tr -d '[:space:]' <<< "$t")" || rc=$?
+            if [ "$rc" -ne 1 ]; then
+              echo "assets/$name: disallowed SVG content or check error (scheme split by whitespace, grep rc $rc)" >&2
+              exit 1
+            fi
+          done
+          ls -1 "$stage/build-docs/assets"
+
+      - name: Build site (strict, pinned image, no network)
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/mkdocs"
+          docker run --rm \
+            --network none \
+            --read-only --tmpfs /tmp \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" \
+            -e SITE_URL \
+            --mount "type=bind,source=$stage,target=/docs,readonly" \
+            --mount "type=bind,source=$stage/site,target=/docs/site" \
+            "$MKDOCS_IMAGE" build -f mkdocs.yml --strict
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/mkdocs/site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

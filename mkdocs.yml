@@ -1,0 +1,83 @@
+site_name: C# Code Style
+site_description: C# coding style guide with numbered rules, rationale and examples.
+site_url: !ENV [SITE_URL, ""]
+docs_dir: build-docs
+site_dir: site
+strict: true
+use_directory_urls: true
+
+theme:
+  name: material
+  language: en
+  font: false
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  features:
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+
+# Footnotes stay off: [^1] in the pages is the C# index operator.
+# No templating plugin: page 05 shows {{orderId}} and {{value}} as literal text.
+markdown_extensions:
+  - tables
+  - fenced_code
+  - attr_list
+  - md_in_html
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.magiclink:
+      repo_url_shorthand: false
+      social_url_shorthand: false
+      hide_protocol: false
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - README.md
+  - 01-Layout-and-Formatting.md
+  - 02-Naming-Cheat-Sheet-and-Principles.md
+  - 03-Naming-Types-and-Members.md
+  - 04-Naming-Fields-Parameters-and-Locals.md
+  - 05-Variables-Types-Literals-and-Nullability.md
+  - 06-Variables-Fields-Properties-and-Collections.md
+  - 07-Language-Features.md
+  - 08-Types-and-Members.md
+  - 09-Comments-and-Documentation.md
+  - 10-Exceptions-and-Error-Handling.md
+  - 11-Async-and-Concurrency.md
+  - 12-Testing-Conventions.md
+  - 13-Secure-Coding.md
+  - 14-Data-Access.md
+  - 15-Tooling-and-Enforcement.md
+  - 16-Dependency-Injection-and-Layering.md
+  - 90-Rule-Cross-Reference.md
+  - 92-Sources.md

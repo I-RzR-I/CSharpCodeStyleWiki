@@ -1,0 +1,1220 @@
+# C# Code Style - shared EditorConfig for C# 14 / .NET 10.
+# Source of truth: the rule chapters of this guide. A tag line "# <RULE-ID>[, <RULE-ID>]" above a property names the rule or rules that own it.
+# Do not change a value here without updating the owning rule page.
+# Adopt: copy this file to the repository root (it carries root = true). Properties inherit from nothing above it.
+# Build: the IDE rules fire in dotnet build only with EnforceCodeStyleInBuild=true; IDE0005 also needs GenerateDocumentationFile=true (see Directory.Build.props).
+# Warnings fail every build, local and CI, so a severity of warning here is a build error (see Directory.Build.props).
+# Rider and ReSharper: keep "Read settings from EditorConfig" on and "Read code style from StyleCop files" off.
+root = true
+
+[*]
+# FMT-010
+indent_size = 4
+# FMT-010
+indent_style = space
+# FMT-010
+insert_final_newline = true
+# FMT-010
+tab_width = 4
+# FMT-010
+trim_trailing_whitespace = true
+# FMT-040
+max_line_length = 120
+
+[*.cs]
+# ===== Formatting (FMT) =====
+# FMT-010
+charset = utf-8-bom
+# FMT-010, FMT-020, FMT-022, FMT-023, FMT-024, FMT-030, FMT-031, FMT-032, FMT-042, FMT-045, FMT-050, LANG-051
+dotnet_diagnostic.IDE0055.severity = warning
+# FMT-020
+csharp_new_line_before_open_brace = all
+# FMT-020
+csharp_preserve_single_line_blocks = true
+# FMT-020
+resharper_csharp_brace_style = next_line
+# FMT-021
+csharp_prefer_braces = true
+# FMT-021
+dotnet_diagnostic.IDE0011.severity = warning
+# FMT-021
+resharper_csharp_braces_for_dowhile = required
+# FMT-021
+resharper_csharp_braces_for_fixed = required
+# FMT-021
+resharper_csharp_braces_for_for = required
+# FMT-021
+resharper_csharp_braces_for_foreach = required
+# FMT-021
+resharper_csharp_braces_for_ifelse = required
+# FMT-021
+resharper_csharp_braces_for_lock = required
+# FMT-021
+resharper_csharp_braces_for_using = required
+# FMT-021
+resharper_csharp_braces_for_while = required
+# FMT-021
+resharper_enforce_do_while_statement_braces_highlighting = warning
+# FMT-021
+resharper_enforce_fixed_statement_braces_highlighting = warning
+# FMT-021
+resharper_enforce_for_statement_braces_highlighting = warning
+# FMT-021
+resharper_enforce_foreach_statement_braces_highlighting = warning
+# FMT-021
+resharper_enforce_if_statement_braces_highlighting = warning
+# FMT-021
+resharper_enforce_lock_statement_braces_highlighting = warning
+# FMT-021
+resharper_enforce_using_statement_braces_highlighting = warning
+# FMT-021
+resharper_enforce_while_statement_braces_highlighting = warning
+# FMT-022
+csharp_new_line_before_catch = true
+# FMT-022
+csharp_new_line_before_else = true
+# FMT-022
+csharp_new_line_before_finally = true
+# FMT-023
+csharp_indent_block_contents = true
+# FMT-023
+csharp_indent_braces = false
+# FMT-024
+csharp_indent_case_contents = true
+# FMT-024
+csharp_indent_case_contents_when_block = false
+# FMT-024
+csharp_indent_switch_labels = true
+# FMT-030
+csharp_space_after_colon_in_inheritance_clause = true
+# FMT-030
+csharp_space_after_comma = true
+# FMT-030
+csharp_space_after_keywords_in_control_flow_statements = true
+# FMT-030
+csharp_space_after_semicolon_in_for_statement = true
+# FMT-030
+csharp_space_before_colon_in_inheritance_clause = true
+# FMT-030
+csharp_space_before_comma = false
+# FMT-030
+csharp_space_before_semicolon_in_for_statement = false
+# FMT-031
+csharp_space_after_cast = false
+# FMT-031
+csharp_space_after_dot = false
+# FMT-031
+csharp_space_before_dot = false
+# FMT-031
+csharp_space_before_open_square_brackets = false
+# FMT-031
+csharp_space_between_empty_square_brackets = false
+# FMT-031
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+# FMT-031
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+# FMT-031
+csharp_space_between_method_call_parameter_list_parentheses = false
+# FMT-031
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+# FMT-031
+csharp_space_between_method_declaration_name_and_open_parenthesis = false
+# FMT-031
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+# FMT-031
+csharp_space_between_parentheses = false
+# FMT-031
+csharp_space_between_square_brackets = false
+# FMT-032
+csharp_space_around_declaration_statements = false
+# FMT-041
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+# FMT-041
+resharper_csharp_keep_user_linebreaks = true
+# FMT-041
+resharper_csharp_wrap_arguments_style = wrap_if_long
+# FMT-041
+resharper_csharp_wrap_before_arrow_with_expressions = false
+# FMT-041
+resharper_csharp_wrap_before_binary_opsign = true
+# FMT-041
+resharper_csharp_wrap_chained_binary_expressions = chop_if_long
+# FMT-041, LANG-051
+resharper_csharp_wrap_chained_method_calls = chop_if_long
+# FMT-041
+resharper_csharp_wrap_parameters_style = wrap_if_long
+# FMT-042
+csharp_preserve_single_line_statements = false
+# FMT-042
+resharper_csharp_place_simple_embedded_statement_on_same_line = never
+# FMT-042
+resharper_multiple_statements_on_one_line_highlighting = warning
+# FMT-043
+dotnet_diagnostic.IDE2000.severity = warning
+# FMT-043
+dotnet_style_allow_multiple_blank_lines_experimental = false
+# FMT-043
+resharper_csharp_keep_blank_lines_in_code = 1
+# FMT-043
+resharper_csharp_keep_blank_lines_in_declarations = 1
+# FMT-044
+csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false
+# FMT-044
+dotnet_diagnostic.IDE2002.severity = warning
+# FMT-044
+resharper_csharp_remove_blank_lines_near_braces_in_code = true
+# FMT-044
+resharper_csharp_remove_blank_lines_near_braces_in_declarations = true
+# FMT-044
+resharper_incorrect_blank_lines_near_braces_highlighting = warning
+# FMT-045
+resharper_csharp_blank_lines_after_file_scoped_namespace_directive = 1
+# FMT-045
+resharper_csharp_blank_lines_after_using_list = 1
+# FMT-046
+resharper_csharp_blank_lines_before_control_transfer_statements = 1
+# FMT-046
+resharper_separate_control_transfer_statement_highlighting = warning
+# FMT-050
+csharp_new_line_before_members_in_anonymous_types = true
+# FMT-050
+csharp_new_line_before_members_in_object_initializers = true
+# FMT-051
+dotnet_diagnostic.IDE0047.severity = suggestion
+# FMT-051
+dotnet_diagnostic.IDE0048.severity = suggestion
+# FMT-051
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity
+# FMT-051
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity
+# FMT-051
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary
+# FMT-051
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity
+# FMT-051
+resharper_csharp_parentheses_redundancy_style = remove_if_not_clarifies_precedence
+# FMT-052
+resharper_arrange_trailing_comma_in_multiline_lists_highlighting = warning
+# FMT-052
+resharper_csharp_trailing_comma_in_multiline_lists = false
+# FMT-052
+resharper_csharp_trailing_comma_in_singleline_lists = false
+# FMT-060
+csharp_style_namespace_declarations = file_scoped
+# FMT-060
+dotnet_diagnostic.IDE0161.severity = warning
+# FMT-060
+resharper_arrange_namespace_body_highlighting = warning
+# FMT-060
+resharper_csharp_namespace_body = file_scoped
+# FMT-061
+csharp_using_directive_placement = outside_namespace
+# FMT-061
+dotnet_diagnostic.IDE0065.severity = warning
+# FMT-061
+resharper_csharp_add_imports_to_deepest_scope = false
+# FMT-061
+resharper_csharp_qualified_using_at_nested_scope = false
+# FMT-062
+dotnet_separate_import_directive_groups = false
+# FMT-062
+dotnet_sort_system_directives_first = true
+# FMT-062
+resharper_csharp_sort_usings_with_system_first = true
+# FMT-063
+dotnet_diagnostic.IDE0005.severity = warning
+# FMT-063
+resharper_redundant_using_directive_highlighting = warning
+
+# ===== Language rules and code shape (LANG, VAR, TYPE) =====
+# LANG-010
+csharp_style_expression_bodied_constructors = when_on_single_line
+# LANG-010
+csharp_style_expression_bodied_lambdas = when_on_single_line
+# LANG-010
+csharp_style_expression_bodied_local_functions = when_on_single_line
+# LANG-010
+csharp_style_expression_bodied_methods = when_on_single_line
+# LANG-010
+csharp_style_expression_bodied_operators = when_on_single_line
+# LANG-010
+dotnet_diagnostic.IDE0021.severity = suggestion
+# LANG-010
+dotnet_diagnostic.IDE0022.severity = suggestion
+# LANG-010
+dotnet_diagnostic.IDE0023.severity = suggestion
+# LANG-010
+dotnet_diagnostic.IDE0024.severity = suggestion
+# LANG-010
+dotnet_diagnostic.IDE0053.severity = suggestion
+# LANG-010
+dotnet_diagnostic.IDE0061.severity = suggestion
+# LANG-010
+resharper_arrange_constructor_or_destructor_body_highlighting = suggestion
+# LANG-010
+resharper_arrange_local_function_body_highlighting = suggestion
+# LANG-010
+resharper_arrange_method_or_operator_body_highlighting = suggestion
+# LANG-010
+resharper_csharp_constructor_or_destructor_body = expression_body
+# LANG-010
+resharper_csharp_local_function_body = expression_body
+# LANG-010
+resharper_csharp_method_or_operator_body = expression_body
+# LANG-010
+resharper_csharp_use_heuristics_for_body_style = true
+# LANG-012
+csharp_style_prefer_primary_constructors = true
+# LANG-012
+dotnet_diagnostic.IDE0290.severity = warning
+# LANG-012
+resharper_convert_to_primary_constructor_highlighting = warning
+# LANG-013
+csharp_style_prefer_local_over_anonymous_function = true
+# LANG-013
+dotnet_diagnostic.IDE0039.severity = warning
+# LANG-014
+csharp_prefer_static_local_function = true
+# LANG-014
+dotnet_diagnostic.IDE0062.severity = warning
+# LANG-020
+csharp_style_pattern_matching_over_as_with_null_check = true
+# LANG-020
+csharp_style_pattern_matching_over_is_with_cast_check = true
+# LANG-020
+dotnet_diagnostic.IDE0019.severity = warning
+# LANG-020
+dotnet_diagnostic.IDE0020.severity = warning
+# LANG-020
+dotnet_diagnostic.IDE0260.severity = warning
+# LANG-020
+resharper_merge_into_pattern_highlighting = warning
+# LANG-021
+csharp_style_prefer_switch_expression = true
+# LANG-021
+dotnet_diagnostic.IDE0066.severity = warning
+# LANG-021
+dotnet_diagnostic.IDE0072.severity = warning
+# LANG-021
+resharper_convert_switch_statement_to_switch_expression_highlighting = warning
+# LANG-022
+csharp_style_conditional_delegate_call = true
+# LANG-022
+csharp_style_prefer_null_check_over_type_check = true
+# LANG-022
+dotnet_diagnostic.IDE0029.severity = warning
+# LANG-022
+dotnet_diagnostic.IDE0030.severity = warning
+# LANG-022
+dotnet_diagnostic.IDE0031.severity = warning
+# LANG-022
+dotnet_diagnostic.IDE0041.severity = warning
+# LANG-022
+dotnet_diagnostic.IDE0074.severity = warning
+# LANG-022
+dotnet_diagnostic.IDE0150.severity = warning
+# LANG-022
+dotnet_diagnostic.IDE0270.severity = warning
+# LANG-022
+dotnet_diagnostic.IDE1005.severity = warning
+# LANG-022
+dotnet_style_coalesce_expression = true
+# LANG-022
+dotnet_style_null_propagation = true
+# LANG-022, LANG-033
+dotnet_style_prefer_compound_assignment = true
+# LANG-022
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true
+# LANG-022
+resharper_csharp_null_checking_pattern_style = not_null_pattern
+# LANG-023
+dotnet_diagnostic.IDE0045.severity = suggestion
+# LANG-023
+dotnet_diagnostic.IDE0046.severity = suggestion
+# LANG-023
+dotnet_style_prefer_conditional_expression_over_assignment = true
+# LANG-023
+dotnet_style_prefer_conditional_expression_over_return = true
+# LANG-030
+dotnet_diagnostic.IDE0017.severity = warning
+# LANG-030
+dotnet_style_object_initializer = true
+# LANG-030
+resharper_use_object_or_collection_initializer_highlighting = warning
+# LANG-031
+dotnet_diagnostic.CA1507.severity = warning
+# LANG-031
+dotnet_diagnostic.IDE0082.severity = warning
+# LANG-031
+resharper_use_nameof_expression_highlighting = warning
+# LANG-032
+csharp_style_throw_expression = true
+# LANG-032
+dotnet_diagnostic.IDE0016.severity = suggestion
+# LANG-033
+dotnet_diagnostic.IDE0054.severity = warning
+# LANG-034
+csharp_style_prefer_unbound_generic_type_in_nameof = true
+# LANG-034
+dotnet_diagnostic.IDE0340.severity = warning
+# LANG-035
+dotnet_diagnostic.IDE0037.severity = warning
+# LANG-035
+dotnet_style_prefer_inferred_anonymous_type_member_names = true
+# LANG-035
+dotnet_style_prefer_inferred_tuple_names = true
+# LANG-041
+dotnet_diagnostic.CA1307.severity = warning
+# LANG-041
+dotnet_diagnostic.CA1309.severity = warning
+# LANG-041
+dotnet_diagnostic.CA1310.severity = warning
+# LANG-041
+dotnet_diagnostic.CA1862.severity = warning
+# LANG-041
+dotnet_diagnostic.CA2251.severity = warning
+# LANG-042
+dotnet_diagnostic.CA1820.severity = warning
+# LANG-042
+resharper_replace_with_string_is_null_or_empty_highlighting = warning
+# LANG-043
+dotnet_diagnostic.CA1305.severity = warning
+# LANG-044
+dotnet_diagnostic.CA1304.severity = warning
+# LANG-044
+dotnet_diagnostic.CA1311.severity = warning
+# LANG-051
+csharp_new_line_between_query_expression_clauses = true
+# LANG-052
+dotnet_diagnostic.CA1827.severity = warning
+# LANG-052
+dotnet_diagnostic.CA1829.severity = warning
+# LANG-052
+dotnet_diagnostic.CA1851.severity = warning
+# LANG-052
+dotnet_diagnostic.CA1860.severity = warning
+# LANG-052
+resharper_possible_multiple_enumeration_highlighting = warning
+# LANG-062
+csharp_style_prefer_top_level_statements = true
+# LANG-062
+dotnet_diagnostic.IDE0210.severity = warning
+# VAR-010
+csharp_style_var_elsewhere = true
+# VAR-010
+csharp_style_var_for_built_in_types = true
+# VAR-010
+csharp_style_var_when_type_is_apparent = true
+# VAR-010
+dotnet_diagnostic.IDE0007.severity = suggestion
+# VAR-010
+resharper_csharp_for_built_in_types = use_var
+# VAR-010
+resharper_csharp_for_other_types = use_var
+# VAR-010
+resharper_csharp_for_simple_types = use_var
+# VAR-010
+resharper_csharp_use_roslyn_logic_for_evident_types = true
+# VAR-010
+resharper_suggest_var_or_type_built_in_types_highlighting = suggestion
+# VAR-010
+resharper_suggest_var_or_type_elsewhere_highlighting = suggestion
+# VAR-010
+resharper_suggest_var_or_type_simple_types_highlighting = suggestion
+# VAR-014
+csharp_style_implicit_object_creation_when_type_is_apparent = true
+# VAR-014
+dotnet_diagnostic.IDE0090.severity = warning
+# VAR-014
+resharper_arrange_object_creation_when_type_evident_highlighting = warning
+# VAR-014
+resharper_csharp_object_creation_when_type_evident = target_typed
+# VAR-014
+resharper_csharp_object_creation_when_type_not_evident = explicitly_typed
+# VAR-015
+csharp_prefer_simple_default_expression = true
+# VAR-015
+dotnet_diagnostic.IDE0034.severity = warning
+# VAR-015
+resharper_arrange_default_value_when_type_evident_highlighting = warning
+# VAR-015
+resharper_csharp_default_value_when_type_evident = default_literal
+# VAR-015
+resharper_csharp_default_value_when_type_not_evident = default_literal
+# VAR-017
+resharper_join_declaration_and_initializer_highlighting = warning
+# VAR-020
+dotnet_diagnostic.IDE0049.severity = warning
+# VAR-020
+dotnet_style_predefined_type_for_locals_parameters_members = true
+# VAR-020
+dotnet_style_predefined_type_for_member_access = true
+# VAR-020
+resharper_built_in_type_reference_style_for_member_access_highlighting = warning
+# VAR-020
+resharper_built_in_type_reference_style_highlighting = warning
+# VAR-020
+resharper_csharp_builtin_type_apply_to_native_integer = true
+# VAR-020
+resharper_csharp_builtin_type_reference_for_member_access_style = use_keyword
+# VAR-020
+resharper_csharp_builtin_type_reference_style = use_keyword
+# VAR-022
+dotnet_diagnostic.CS0078.severity = warning
+# VAR-025
+dotnet_diagnostic.IDE0075.severity = warning
+# VAR-025
+dotnet_diagnostic.IDE0100.severity = warning
+# VAR-025
+dotnet_style_prefer_simplified_boolean_expressions = true
+# VAR-026
+dotnet_diagnostic.CA1834.severity = warning
+# VAR-026
+dotnet_diagnostic.CA1847.severity = warning
+# VAR-026
+dotnet_diagnostic.CA1865.severity = warning
+# VAR-026
+dotnet_diagnostic.CA1866.severity = warning
+# VAR-026
+dotnet_diagnostic.CA1867.severity = warning
+# VAR-030
+resharper_use_raw_string_highlighting = suggestion
+# VAR-033
+dotnet_diagnostic.IDE0071.severity = warning
+# VAR-033
+dotnet_style_prefer_simplified_interpolation = true
+# VAR-033
+resharper_use_string_interpolation_highlighting = warning
+# VAR-035
+csharp_style_prefer_utf8_string_literals = true
+# VAR-035
+dotnet_diagnostic.IDE0230.severity = warning
+# VAR-035
+resharper_use_utf8_string_literal_highlighting = warning
+# VAR-050
+dotnet_diagnostic.CS8600.severity = warning
+# VAR-050, VAR-054
+dotnet_diagnostic.CS8602.severity = warning
+# VAR-050
+dotnet_diagnostic.CS8604.severity = warning
+# VAR-050
+dotnet_diagnostic.CS8625.severity = warning
+# VAR-051, TYPE-024
+dotnet_diagnostic.CS8603.severity = warning
+# VAR-051, VAR-522, VAR-525
+dotnet_diagnostic.CS8618.severity = warning
+# VAR-053
+dotnet_diagnostic.IDE0370.severity = suggestion
+# VAR-510
+dotnet_diagnostic.CA1802.severity = warning
+# VAR-511
+resharper_convert_to_constant_local_highlighting = warning
+# VAR-512
+dotnet_code_quality.CA1051.exclude_structs = true
+# VAR-512
+dotnet_diagnostic.CA1051.severity = warning
+# VAR-513
+dotnet_diagnostic.CA2211.severity = warning
+# VAR-514
+dotnet_diagnostic.CA2019.severity = warning
+# VAR-515
+dotnet_diagnostic.CA1805.severity = warning
+# VAR-515
+resharper_redundant_default_member_initializer_highlighting = warning
+# VAR-520
+dotnet_diagnostic.IDE0032.severity = warning
+# VAR-520
+dotnet_style_prefer_auto_properties = true
+# VAR-520
+resharper_convert_to_auto_property_highlighting = warning
+# VAR-521
+dotnet_diagnostic.CA1044.severity = warning
+# VAR-521
+resharper_auto_property_can_be_made_get_only_global_highlighting = warning
+# VAR-521
+resharper_auto_property_can_be_made_get_only_local_highlighting = warning
+# VAR-523
+csharp_style_prefer_simple_property_accessors = true
+# VAR-523
+dotnet_diagnostic.IDE0360.severity = warning
+# VAR-523
+resharper_replace_with_field_keyword_highlighting = warning
+# VAR-524
+csharp_style_expression_bodied_accessors = when_on_single_line
+# VAR-524
+csharp_style_expression_bodied_indexers = when_on_single_line
+# VAR-524
+csharp_style_expression_bodied_properties = when_on_single_line
+# VAR-524
+dotnet_diagnostic.IDE0025.severity = warning
+# VAR-524
+dotnet_diagnostic.IDE0026.severity = warning
+# VAR-524
+dotnet_diagnostic.IDE0027.severity = warning
+# VAR-524
+resharper_arrange_accessor_owner_body_highlighting = warning
+# VAR-524
+resharper_csharp_accessor_owner_body = expression_body
+# VAR-526
+dotnet_diagnostic.CA1819.severity = warning
+# VAR-530
+dotnet_diagnostic.CA1814.severity = warning
+# VAR-530
+dotnet_diagnostic.IDE0300.severity = warning
+# VAR-530, VAR-531
+dotnet_style_prefer_collection_expression = when_types_exactly_match
+# VAR-531
+dotnet_diagnostic.IDE0028.severity = warning
+# VAR-531, VAR-534
+dotnet_diagnostic.IDE0303.severity = warning
+# VAR-531, VAR-534
+dotnet_diagnostic.IDE0304.severity = warning
+# VAR-531
+dotnet_diagnostic.IDE0306.severity = warning
+# VAR-531
+dotnet_style_collection_initializer = true
+# VAR-531
+resharper_use_collection_expression_highlighting = warning
+# VAR-532
+dotnet_diagnostic.CA1825.severity = warning
+# VAR-532
+dotnet_diagnostic.IDE0301.severity = warning
+# VAR-535
+dotnet_diagnostic.CA1002.severity = warning
+# VAR-535
+dotnet_diagnostic.CA2227.severity = warning
+# VAR-536
+csharp_style_prefer_index_operator = true
+# VAR-536
+csharp_style_prefer_range_operator = true
+# VAR-536
+dotnet_diagnostic.IDE0056.severity = suggestion
+# VAR-536
+dotnet_diagnostic.IDE0057.severity = suggestion
+# VAR-540
+dotnet_diagnostic.IDE0033.severity = warning
+# VAR-540
+dotnet_style_explicit_tuple_names = true
+# VAR-541
+csharp_style_deconstructed_variable_declaration = true
+# VAR-541
+dotnet_diagnostic.IDE0042.severity = warning
+# VAR-541
+resharper_arrange_var_keywords_in_deconstructing_declaration_highlighting = suggestion
+# VAR-541
+resharper_csharp_prefer_separate_deconstructed_variables_declaration = false
+# VAR-543
+csharp_style_prefer_readonly_struct = true
+# VAR-543
+csharp_style_prefer_readonly_struct_member = true
+# VAR-543
+dotnet_diagnostic.IDE0250.severity = warning
+# VAR-543
+dotnet_diagnostic.IDE0251.severity = warning
+# VAR-546
+dotnet_diagnostic.CA1028.severity = warning
+# VAR-547
+csharp_prefer_static_anonymous_function = true
+# VAR-547
+dotnet_diagnostic.IDE0320.severity = suggestion
+# VAR-550
+csharp_style_inlined_variable_declaration = true
+# VAR-550
+dotnet_diagnostic.IDE0018.severity = warning
+# VAR-550
+resharper_inline_out_variable_declaration_highlighting = warning
+# VAR-551
+csharp_prefer_simple_using_statement = true
+# VAR-551
+dotnet_diagnostic.IDE0063.severity = warning
+# VAR-551
+resharper_convert_to_using_declaration_highlighting = warning
+# VAR-552
+resharper_use_await_using_highlighting = warning
+# VAR-553
+csharp_style_prefer_extended_property_pattern = true
+# VAR-553
+csharp_style_prefer_not_pattern = true
+# VAR-553
+csharp_style_prefer_pattern_matching = true
+# VAR-553
+dotnet_diagnostic.IDE0078.severity = warning
+# VAR-553
+dotnet_diagnostic.IDE0083.severity = warning
+# VAR-553
+dotnet_diagnostic.IDE0170.severity = warning
+# VAR-555
+dotnet_diagnostic.CA2014.severity = warning
+# TYPE-011
+csharp_preferred_modifier_order = public, private, protected, internal, file, static, extern, new, virtual, abstract, sealed, override, readonly, unsafe, required, volatile, async
+# TYPE-011
+dotnet_diagnostic.IDE0036.severity = warning
+# TYPE-011
+resharper_arrange_modifiers_order_highlighting = warning
+# TYPE-012
+dotnet_diagnostic.IDE0040.severity = warning
+# TYPE-012
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+# TYPE-012
+resharper_arrange_type_member_modifiers_highlighting = warning
+# TYPE-012
+resharper_arrange_type_modifiers_highlighting = warning
+# TYPE-012
+resharper_csharp_default_internal_modifier = explicit
+# TYPE-012
+resharper_csharp_default_private_modifier = explicit
+# TYPE-013
+dotnet_diagnostic.CA1852.severity = warning
+# TYPE-013
+resharper_class_can_be_sealed_global_highlighting = warning
+# TYPE-013
+resharper_class_can_be_sealed_local_highlighting = warning
+# TYPE-014
+dotnet_diagnostic.IDE0003.severity = warning
+# TYPE-014
+dotnet_style_qualification_for_event = false
+# TYPE-014
+dotnet_style_qualification_for_field = false
+# TYPE-014
+dotnet_style_qualification_for_method = false
+# TYPE-014
+dotnet_style_qualification_for_property = false
+# TYPE-014
+resharper_arrange_this_qualifier_highlighting = warning
+# TYPE-014
+resharper_csharp_instance_members_qualify_members = none
+# TYPE-014
+resharper_csharp_static_members_qualify_members = none
+# TYPE-022
+dotnet_diagnostic.CA1502.severity = suggestion
+# TYPE-025
+dotnet_diagnostic.IDE0044.severity = warning
+# TYPE-025
+dotnet_style_readonly_field = true
+# TYPE-025
+resharper_field_can_be_made_read_only_local_highlighting = warning
+# TYPE-026
+dotnet_diagnostic.CA1052.severity = warning
+# TYPE-026
+dotnet_diagnostic.CA1822.severity = warning
+# TYPE-026
+resharper_convert_to_static_class_highlighting = warning
+# TYPE-030
+dotnet_diagnostic.CA1003.severity = warning
+# TYPE-031
+dotnet_diagnostic.CA2225.severity = warning
+# TYPE-033
+dotnet_diagnostic.CA1034.severity = suggestion
+
+# ===== Naming (NAM) =====
+# shared
+dotnet_diagnostic.IDE1006.severity = warning
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_style.camel_case.capitalization = camel_case
+dotnet_naming_style.i_pascal_case.required_prefix = I
+dotnet_naming_style.i_pascal_case.capitalization = pascal_case
+dotnet_naming_style.t_pascal_case.required_prefix = T
+dotnet_naming_style.t_pascal_case.capitalization = pascal_case
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+dotnet_naming_style.pascal_case_async.required_suffix = Async
+dotnet_naming_style.pascal_case_async.capitalization = pascal_case
+# A word separator on the camel_case styles makes IDE1006 reject snake_case after the prefix (_order_count, order_count).
+# NAM-016
+dotnet_naming_style.camel_case.word_separator = _
+# NAM-016
+dotnet_naming_style.underscore_camel_case.word_separator = _
+# NAM-206, DATA-004
+dotnet_diagnostic.CA1707.severity = warning
+# NAM-017
+dotnet_diagnostic.CA1708.severity = warning
+# NAM-024, NAM-120, NAM-123, NAM-128
+dotnet_diagnostic.CA1711.severity = warning
+# NAM-015
+dotnet_diagnostic.CA1716.severity = none
+# NAM-031
+dotnet_naming_rule.nam_031_namespaces.severity = warning
+# NAM-031
+dotnet_naming_rule.nam_031_namespaces.style = pascal_case
+# NAM-031
+dotnet_naming_rule.nam_031_namespaces.symbols = nam_031_namespaces
+# NAM-031
+dotnet_naming_symbols.nam_031_namespaces.applicable_accessibilities = *
+# NAM-031
+dotnet_naming_symbols.nam_031_namespaces.applicable_kinds = namespace
+# NAM-032
+dotnet_diagnostic.IDE0130.severity = warning
+# NAM-032
+dotnet_style_namespace_match_folder = true
+# NAM-032
+resharper_check_namespace_highlighting = warning
+# NAM-110, NAM-112, NAM-113, NAM-114, NAM-116, NAM-118, NAM-119, NAM-120, NAM-123, DATA-002
+dotnet_naming_rule.nam_110_types.severity = warning
+# NAM-110, NAM-112, NAM-113, NAM-114, NAM-116, NAM-118, NAM-119, NAM-120, NAM-123, DATA-002
+dotnet_naming_rule.nam_110_types.style = pascal_case
+# NAM-110, NAM-112, NAM-113, NAM-114, NAM-116, NAM-118, NAM-119, NAM-120, NAM-123, DATA-002
+dotnet_naming_rule.nam_110_types.symbols = nam_110_types
+# NAM-110, NAM-112, NAM-113, NAM-114, NAM-116, NAM-118, NAM-119, NAM-120, NAM-123, DATA-002
+dotnet_naming_symbols.nam_110_types.applicable_accessibilities = *
+# NAM-110, NAM-112, NAM-113, NAM-114, NAM-116, NAM-118, NAM-119, NAM-120, NAM-123, DATA-002
+dotnet_naming_symbols.nam_110_types.applicable_kinds = class, struct, enum, delegate
+# NAM-110, NAM-112, NAM-113, NAM-114, NAM-116, NAM-118, NAM-119, NAM-120, NAM-123, DATA-002
+resharper_csharp_naming_rule.types_and_namespaces = AaBb
+# NAM-115, NAM-117
+dotnet_diagnostic.CA1715.severity = warning
+# NAM-115
+dotnet_naming_rule.nam_115_interfaces.severity = warning
+# NAM-115
+dotnet_naming_rule.nam_115_interfaces.style = i_pascal_case
+# NAM-115
+dotnet_naming_rule.nam_115_interfaces.symbols = nam_115_interfaces
+# NAM-115
+dotnet_naming_symbols.nam_115_interfaces.applicable_accessibilities = *
+# NAM-115
+dotnet_naming_symbols.nam_115_interfaces.applicable_kinds = interface
+# NAM-115
+resharper_csharp_naming_rule.interfaces = I+AaBb
+# NAM-117
+dotnet_naming_rule.nam_117_type_parameters.severity = warning
+# NAM-117
+dotnet_naming_rule.nam_117_type_parameters.style = t_pascal_case
+# NAM-117
+dotnet_naming_rule.nam_117_type_parameters.symbols = nam_117_type_parameters
+# NAM-117
+dotnet_naming_symbols.nam_117_type_parameters.applicable_accessibilities = *
+# NAM-117
+dotnet_naming_symbols.nam_117_type_parameters.applicable_kinds = type_parameter
+# NAM-117
+resharper_csharp_naming_rule.type_parameters = T+AaBb
+# NAM-121, VAR-546
+dotnet_diagnostic.CA1008.severity = warning
+# NAM-121
+dotnet_diagnostic.CA1027.severity = warning
+# NAM-121
+dotnet_diagnostic.CA2217.severity = warning
+# NAM-122
+dotnet_diagnostic.CA1712.severity = warning
+# NAM-122
+resharper_csharp_naming_rule.enum_member = AaBb
+# NAM-124, NAM-125, NAM-126, NAM-128
+dotnet_diagnostic.CA1710.severity = warning
+# NAM-129
+dotnet_diagnostic.CA1724.severity = warning
+# NAM-130
+dotnet_naming_rule.nam_130_methods.severity = warning
+# NAM-130
+dotnet_naming_rule.nam_130_methods.style = pascal_case
+# NAM-130
+dotnet_naming_rule.nam_130_methods.symbols = nam_130_methods
+# NAM-130
+dotnet_naming_symbols.nam_130_methods.applicable_accessibilities = *
+# NAM-130
+dotnet_naming_symbols.nam_130_methods.applicable_kinds = method
+# NAM-130
+resharper_csharp_naming_rule.method = AaBb
+# NAM-131
+dotnet_naming_rule.nam_131_async_methods.severity = warning
+# NAM-131
+dotnet_naming_rule.nam_131_async_methods.style = pascal_case_async
+# NAM-131
+dotnet_naming_rule.nam_131_async_methods.symbols = nam_131_async_methods
+# NAM-131
+dotnet_naming_symbols.nam_131_async_methods.applicable_accessibilities = *
+# NAM-131
+dotnet_naming_symbols.nam_131_async_methods.applicable_kinds = method
+# NAM-131
+dotnet_naming_symbols.nam_131_async_methods.required_modifiers = async
+# NAM-134
+dotnet_naming_rule.nam_134_local_functions.severity = warning
+# NAM-134
+dotnet_naming_rule.nam_134_local_functions.style = pascal_case
+# NAM-134
+dotnet_naming_rule.nam_134_local_functions.symbols = nam_134_local_functions
+# NAM-134
+dotnet_naming_symbols.nam_134_local_functions.applicable_accessibilities = *
+# NAM-134
+dotnet_naming_symbols.nam_134_local_functions.applicable_kinds = local_function
+# NAM-134
+resharper_csharp_naming_rule.local_functions = AaBb
+# NAM-135
+dotnet_diagnostic.CA1725.severity = warning
+# NAM-136
+dotnet_diagnostic.CS8826.severity = warning
+# NAM-137, NAM-220, NAM-221, NAM-222, NAM-223, NAM-224, NAM-225, NAM-226, NAM-232
+dotnet_naming_rule.nam_220_parameters.severity = warning
+# NAM-137, NAM-220, NAM-221, NAM-222, NAM-223, NAM-224, NAM-225, NAM-226, NAM-232
+dotnet_naming_rule.nam_220_parameters.style = camel_case
+# NAM-137, NAM-220, NAM-221, NAM-222, NAM-223, NAM-224, NAM-225, NAM-226, NAM-232
+dotnet_naming_rule.nam_220_parameters.symbols = nam_220_parameters
+# NAM-137, NAM-220, NAM-221, NAM-222, NAM-223, NAM-224, NAM-225, NAM-226, NAM-232
+dotnet_naming_symbols.nam_220_parameters.applicable_accessibilities = *
+# NAM-137, NAM-220, NAM-221, NAM-222, NAM-223, NAM-224, NAM-225, NAM-226, NAM-232
+dotnet_naming_symbols.nam_220_parameters.applicable_kinds = parameter
+# NAM-137, NAM-220, NAM-221, NAM-222, NAM-223, NAM-224, NAM-225, NAM-226, NAM-232
+resharper_csharp_naming_rule.parameters = aaBb
+# NAM-140, NAM-221
+dotnet_naming_rule.nam_140_properties.severity = warning
+# NAM-140, NAM-221
+dotnet_naming_rule.nam_140_properties.style = pascal_case
+# NAM-140, NAM-221
+dotnet_naming_rule.nam_140_properties.symbols = nam_140_properties
+# NAM-140, NAM-221
+dotnet_naming_symbols.nam_140_properties.applicable_accessibilities = *
+# NAM-140, NAM-221
+dotnet_naming_symbols.nam_140_properties.applicable_kinds = property
+# NAM-140, NAM-221
+resharper_csharp_naming_rule.property = AaBb
+# NAM-144
+dotnet_diagnostic.CA1713.severity = warning
+# NAM-144
+dotnet_naming_rule.nam_144_events.severity = warning
+# NAM-144
+dotnet_naming_rule.nam_144_events.style = pascal_case
+# NAM-144
+dotnet_naming_rule.nam_144_events.symbols = nam_144_events
+# NAM-144
+dotnet_naming_symbols.nam_144_events.applicable_accessibilities = *
+# NAM-144
+dotnet_naming_symbols.nam_144_events.applicable_kinds = event
+# NAM-144
+resharper_csharp_naming_rule.event = AaBb
+# NAM-200, NAM-201, NAM-202, NAM-204, NAM-205
+dotnet_naming_rule.nam_200_private_fields.severity = warning
+# NAM-200, NAM-201, NAM-202, NAM-204, NAM-205
+dotnet_naming_rule.nam_200_private_fields.style = underscore_camel_case
+# NAM-200, NAM-201, NAM-202, NAM-204, NAM-205
+dotnet_naming_rule.nam_200_private_fields.symbols = nam_200_private_fields
+# NAM-200, NAM-201, NAM-202, NAM-204, NAM-205
+dotnet_naming_symbols.nam_200_private_fields.applicable_accessibilities = private, internal, private_protected
+# NAM-200, NAM-201, NAM-202, NAM-204, NAM-205
+dotnet_naming_symbols.nam_200_private_fields.applicable_kinds = field
+# NAM-200, NAM-201, NAM-202, NAM-204, NAM-205
+resharper_csharp_naming_rule.private_instance_fields = _+aaBb
+# NAM-203
+dotnet_naming_rule.nam_203_public_fields.severity = warning
+# NAM-203
+dotnet_naming_rule.nam_203_public_fields.style = pascal_case
+# NAM-203
+dotnet_naming_rule.nam_203_public_fields.symbols = nam_203_public_fields
+# NAM-203
+dotnet_naming_symbols.nam_203_public_fields.applicable_accessibilities = public
+# NAM-203
+dotnet_naming_symbols.nam_203_public_fields.applicable_kinds = field
+# NAM-203
+resharper_csharp_naming_rule.public_fields = AaBb, _+aaBb
+# NAM-213
+dotnet_naming_rule.nam_213_static_readonly_fields.severity = warning
+# NAM-213
+dotnet_naming_rule.nam_213_static_readonly_fields.style = pascal_case
+# NAM-213
+dotnet_naming_rule.nam_213_static_readonly_fields.symbols = nam_213_static_readonly_fields
+# NAM-213
+dotnet_naming_symbols.nam_213_static_readonly_fields.applicable_accessibilities = public, protected, protected_internal
+# NAM-213
+dotnet_naming_symbols.nam_213_static_readonly_fields.applicable_kinds = field
+# NAM-213
+dotnet_naming_symbols.nam_213_static_readonly_fields.required_modifiers = static, readonly
+# NAM-213
+resharper_csharp_naming_rule.static_readonly = AaBb
+# NAM-210, NAM-212
+dotnet_naming_rule.nam_210_static_fields.severity = warning
+# NAM-210, NAM-212
+dotnet_naming_rule.nam_210_static_fields.style = underscore_camel_case
+# NAM-210, NAM-212
+dotnet_naming_rule.nam_210_static_fields.symbols = nam_210_static_fields
+# NAM-210, NAM-212
+dotnet_naming_symbols.nam_210_static_fields.applicable_accessibilities = private, internal, private_protected
+# NAM-210, NAM-212
+dotnet_naming_symbols.nam_210_static_fields.applicable_kinds = field
+# NAM-210, NAM-212
+dotnet_naming_symbols.nam_210_static_fields.required_modifiers = static
+# NAM-210, NAM-212
+resharper_csharp_naming_rule.private_static_fields = _+aaBb
+# NAM-211
+dotnet_naming_rule.nam_211_static_readonly_fields.severity = warning
+# NAM-211
+dotnet_naming_rule.nam_211_static_readonly_fields.style = pascal_case
+# NAM-211
+dotnet_naming_rule.nam_211_static_readonly_fields.symbols = nam_211_static_readonly_fields
+# NAM-211
+dotnet_naming_symbols.nam_211_static_readonly_fields.applicable_accessibilities = private, internal, private_protected
+# NAM-211
+dotnet_naming_symbols.nam_211_static_readonly_fields.applicable_kinds = field
+# NAM-211
+dotnet_naming_symbols.nam_211_static_readonly_fields.required_modifiers = static, readonly
+# NAM-211
+resharper_csharp_naming_rule.private_static_readonly = AaBb
+# NAM-214, NAM-215
+dotnet_naming_rule.nam_214_constants.severity = warning
+# NAM-214, NAM-215
+dotnet_naming_rule.nam_214_constants.style = pascal_case
+# NAM-214, NAM-215
+dotnet_naming_rule.nam_214_constants.symbols = nam_214_constants
+# NAM-214, NAM-215
+dotnet_naming_symbols.nam_214_constants.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+# NAM-214, NAM-215
+dotnet_naming_symbols.nam_214_constants.applicable_kinds = field
+# NAM-214, NAM-215
+dotnet_naming_symbols.nam_214_constants.required_modifiers = const
+# NAM-214, NAM-215
+resharper_csharp_naming_rule.constants = AaBb
+# NAM-214, NAM-215
+resharper_csharp_naming_rule.private_constants = AaBb
+# NAM-216
+dotnet_naming_rule.nam_216_local_constants.severity = none
+# NAM-216
+dotnet_naming_rule.nam_216_local_constants.style = camel_case
+# NAM-216
+dotnet_naming_rule.nam_216_local_constants.symbols = nam_216_local_constants
+# NAM-216
+dotnet_naming_symbols.nam_216_local_constants.applicable_accessibilities = local
+# NAM-216
+dotnet_naming_symbols.nam_216_local_constants.applicable_kinds = local
+# NAM-216
+dotnet_naming_symbols.nam_216_local_constants.required_modifiers = const
+# NAM-216
+resharper_csharp_naming_rule.local_constants = aaBb
+# NAM-230, NAM-231, NAM-235, NAM-236, NAM-238, NAM-239
+dotnet_naming_rule.nam_230_locals.severity = warning
+# NAM-230, NAM-231, NAM-235, NAM-236, NAM-238, NAM-239
+dotnet_naming_rule.nam_230_locals.style = camel_case
+# NAM-230, NAM-231, NAM-235, NAM-236, NAM-238, NAM-239
+dotnet_naming_rule.nam_230_locals.symbols = nam_230_locals
+# NAM-230, NAM-231, NAM-235, NAM-236, NAM-238, NAM-239
+dotnet_naming_symbols.nam_230_locals.applicable_accessibilities = local
+# NAM-230, NAM-231, NAM-235, NAM-236, NAM-238, NAM-239
+dotnet_naming_symbols.nam_230_locals.applicable_kinds = local
+# NAM-230, NAM-231, NAM-235, NAM-236, NAM-238, NAM-239
+resharper_csharp_naming_rule.locals = aaBb
+# NAM-233, VAR-017
+csharp_style_unused_value_assignment_preference = discard_variable
+# NAM-233, VAR-017
+dotnet_diagnostic.IDE0059.severity = warning
+
+# ===== Analyzers: async, data, documentation, errors, security, tooling (ASYNC, DATA, DOC, ERR, SEC, TOOL) =====
+# ASYNC-010, DATA-007
+dotnet_diagnostic.CA1849.severity = warning
+# ASYNC-011
+resharper_async_void_lambda_highlighting = warning
+# ASYNC-011
+resharper_async_void_method_highlighting = warning
+# ASYNC-012
+dotnet_diagnostic.CA1068.severity = warning
+# ASYNC-012, DATA-007
+dotnet_diagnostic.CA2016.severity = warning
+# ASYNC-013
+dotnet_code_quality.CA2007.output_kind = DynamicallyLinkedLibrary
+# ASYNC-013
+dotnet_diagnostic.CA2007.severity = suggestion
+# ASYNC-014
+dotnet_diagnostic.CA2012.severity = warning
+# ASYNC-016
+dotnet_diagnostic.CS8425.severity = warning
+# ASYNC-016
+resharper_use_cancellation_token_for_i_async_enumerable_highlighting = warning
+# ASYNC-017
+dotnet_diagnostic.CA2250.severity = warning
+# ASYNC-020
+csharp_prefer_system_threading_lock = true
+# ASYNC-020
+dotnet_diagnostic.CA2002.severity = warning
+# ASYNC-020
+dotnet_diagnostic.IDE0330.severity = warning
+# DATA-010
+dotnet_diagnostic.EF1002.severity = warning
+# DATA-010
+dotnet_diagnostic.EF1003.severity = warning
+# DOC-022
+dotnet_diagnostic.CS1572.severity = warning
+# DOC-022
+dotnet_diagnostic.CS1573.severity = warning
+# DOC-022
+dotnet_diagnostic.CS1574.severity = warning
+# DOC-023
+dotnet_diagnostic.CS1591.severity = none
+# ERR-010
+dotnet_diagnostic.CA2201.severity = warning
+# ERR-011
+dotnet_diagnostic.CA2200.severity = warning
+# ERR-012
+dotnet_diagnostic.CA1031.severity = suggestion
+# ERR-012
+resharper_empty_general_catch_clause_highlighting = warning
+# ERR-013
+dotnet_diagnostic.CA1065.severity = warning
+# ERR-014
+dotnet_diagnostic.CA1510.severity = warning
+# ERR-014
+dotnet_diagnostic.CA1511.severity = warning
+# ERR-014
+dotnet_diagnostic.CA1512.severity = warning
+# ERR-014
+dotnet_diagnostic.CA1513.severity = warning
+# ERR-014
+dotnet_diagnostic.CA2264.severity = warning
+# ERR-014
+resharper_use_throw_if_null_method_highlighting = warning
+# ERR-015
+dotnet_diagnostic.CA1032.severity = warning
+# ERR-015
+dotnet_diagnostic.CA1064.severity = warning
+# ERR-020
+dotnet_diagnostic.CA2000.severity = warning
+# ERR-020
+dotnet_diagnostic.CA2213.severity = warning
+# ERR-021
+dotnet_diagnostic.CA1063.severity = suggestion
+# ERR-021
+dotnet_diagnostic.CA1816.severity = suggestion
+# SEC-020
+dotnet_diagnostic.CA5390.severity = warning
+# SEC-020
+dotnet_diagnostic.CA5403.severity = warning
+# SEC-030
+dotnet_diagnostic.CA2100.severity = warning
+# SEC-033
+dotnet_diagnostic.SYSLIB1045.severity = warning
+# SEC-041
+dotnet_diagnostic.CA5389.severity = warning
+# SEC-050
+dotnet_diagnostic.CA5394.severity = warning
+# SEC-051
+dotnet_diagnostic.CA5350.severity = warning
+# SEC-051
+dotnet_diagnostic.CA5351.severity = warning
+# SEC-053
+dotnet_diagnostic.CA5373.severity = warning
+# SEC-053
+dotnet_diagnostic.CA5379.severity = warning
+# SEC-053
+dotnet_diagnostic.CA5387.severity = warning
+# SEC-053
+dotnet_diagnostic.CA5388.severity = warning
+# SEC-060
+dotnet_diagnostic.CA2300.severity = warning
+# SEC-060
+dotnet_diagnostic.CA2301.severity = warning
+# SEC-060
+dotnet_diagnostic.CA2302.severity = warning
+# SEC-060
+dotnet_diagnostic.CA2305.severity = warning
+# SEC-060
+dotnet_diagnostic.CA2310.severity = warning
+# SEC-060
+dotnet_diagnostic.CA2311.severity = warning
+# SEC-060
+dotnet_diagnostic.CA2312.severity = warning
+# SEC-060
+dotnet_diagnostic.CA2315.severity = warning
+# SEC-061
+dotnet_diagnostic.CA2326.severity = warning
+# SEC-061
+dotnet_diagnostic.CA2327.severity = warning
+# SEC-061
+dotnet_diagnostic.CA2328.severity = warning
+# SEC-061
+dotnet_diagnostic.CA2329.severity = warning
+# SEC-061
+dotnet_diagnostic.CA2330.severity = warning
+# SEC-062
+dotnet_diagnostic.CA3075.severity = warning
+# SEC-062
+dotnet_diagnostic.CA3076.severity = warning
+# SEC-062
+dotnet_diagnostic.CA3077.severity = warning
+# SEC-062
+dotnet_diagnostic.CA5366.severity = warning
+# SEC-062
+dotnet_diagnostic.CA5369.severity = warning
+# SEC-062
+dotnet_diagnostic.CA5370.severity = warning
+# SEC-062
+dotnet_diagnostic.CA5371.severity = warning
+# SEC-062
+dotnet_diagnostic.CA5372.severity = warning
+# SEC-062
+dotnet_diagnostic.CA5374.severity = warning
+# SEC-073
+dotnet_diagnostic.CA2017.severity = warning
+# SEC-073
+dotnet_diagnostic.CA2253.severity = warning
+# SEC-073
+dotnet_diagnostic.CA2254.severity = warning
+# TOOL-016
+dotnet_diagnostic.SA1101.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1122.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1200.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1208.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1216.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1309.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1413.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1600.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1601.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1602.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1611.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1633.severity = none
+# TOOL-016
+dotnet_diagnostic.SA1649.severity = none
+
+# ===== Security baseline: IDs without an owning rule =====
+# security-baseline
+dotnet_diagnostic.CA1062.severity = suggestion
+dotnet_diagnostic.CA1727.severity = suggestion
+dotnet_diagnostic.CA1848.severity = suggestion
+dotnet_diagnostic.CA2101.severity = warning
+dotnet_diagnostic.CA2153.severity = warning
+dotnet_diagnostic.CA2241.severity = warning
+dotnet_diagnostic.CA2350.severity = warning
+dotnet_diagnostic.CA2351.severity = warning
+dotnet_diagnostic.CA3061.severity = warning
+dotnet_diagnostic.CA3001.severity = suggestion
+dotnet_diagnostic.CA3002.severity = suggestion
+dotnet_diagnostic.CA3003.severity = suggestion
+dotnet_diagnostic.CA3004.severity = suggestion
+dotnet_diagnostic.CA3005.severity = suggestion
+dotnet_diagnostic.CA3006.severity = suggestion
+dotnet_diagnostic.CA3007.severity = suggestion
+dotnet_diagnostic.CA3008.severity = suggestion
+dotnet_diagnostic.CA3009.severity = suggestion
+dotnet_diagnostic.CA3010.severity = suggestion
+dotnet_diagnostic.CA3011.severity = suggestion
+dotnet_diagnostic.CA3012.severity = suggestion
+dotnet_diagnostic.CA5358.severity = warning
+dotnet_diagnostic.CA5359.severity = warning
+dotnet_diagnostic.CA5364.severity = warning
+dotnet_diagnostic.CA5384.severity = warning
+dotnet_diagnostic.CA5385.severity = warning
+dotnet_diagnostic.CA5386.severity = warning
+dotnet_diagnostic.CA5392.severity = warning
+dotnet_diagnostic.CA5393.severity = warning
+dotnet_diagnostic.CA5397.severity = warning
+dotnet_diagnostic.CA5398.severity = warning
+dotnet_diagnostic.CA5399.severity = warning
+dotnet_diagnostic.CA5400.severity = warning
+dotnet_diagnostic.CA5401.severity = warning
+dotnet_diagnostic.CA5402.severity = warning
+
+[{**.Tests/**.cs,tests/**.cs}]
+# ASYNC-013
+dotnet_diagnostic.CA2007.severity = none
+# NAM-131
+dotnet_naming_rule.nam_131_async_methods.severity = none
+# TEST-011
+dotnet_diagnostic.CA1707.severity = none
+# TEST-011
+resharper_csharp_naming_rule.method = AaBb_AaBb, AaBb
+
+[{Migrations/**.Designer.cs,**/Migrations/**.Designer.cs,Migrations/**ModelSnapshot.cs,**/Migrations/**ModelSnapshot.cs,Migrations/**_*.cs,**/Migrations/**_*.cs}]
+# DATA-006
+generated_code = true

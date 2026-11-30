@@ -1,0 +1,85 @@
+<Project>
+
+  <!--
+    C# Code Style - shared MSBuild settings for C# 14 / .NET 10.
+    Adopt: copy this file, .editorconfig, global.json and stylecop.json to the repository root, next to the solution file.
+    Contains no package feeds, no credentials and no tokens; keep it that way (feeds belong in NuGet.config).
+  -->
+
+  <PropertyGroup Label="Language">
+    <!-- latest is resolved by the compiler that runs the build. On the pinned SDK 10.0.300 it is C# 14.
+         Visual Studio's bundled compiler can resolve a newer version than the CLI, so CI is the reference. -->
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!--
+    Analysis.
+    EnforceCodeStyleInBuild: without it no IDE rule fires in dotnet build, so the severities in .editorconfig would only serve the IDE.
+    AnalysisLevel: latest-recommended turns on the Recommended mode of the code analysis rules of the SDK that runs the build.
+    The rule set changes when the pin in global.json is raised or a newer 10.0.3xx SDK is installed. Patches fix analyzers but do not add rule sets.
+    Use the same SDK patch on build agents and developer machines.
+    A per-ID line in .editorconfig wins over this setting, so the severities that line sets stay as written.
+    AnalysisLevelSecurity: not set. The security IDs that matter are listed one by one in .editorconfig
+    (rule-owned lines and the security-baseline block), because security rules that are off by default are not enabled by a category or
+    a global severity. To switch on every security rule at warning as well, uncomment the next line; expect findings that no rule in this guide owns.
+    <AnalysisLevelSecurity>latest-all</AnalysisLevelSecurity>
+  -->
+  <PropertyGroup Label="Analysis">
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <RunAnalyzers>true</RunAnalyzers>
+    <RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!--
+    Documentation file.
+    IDE0005 (unnecessary usings) only runs in dotnet build when the XML documentation file is generated.
+    The side effect, CS1591 on every undocumented public member, is switched off in .editorconfig (DOC-023).
+    Public libraries opt in to CS1591 by adding dotnet_diagnostic.CS1591.severity = warning to a .editorconfig inside the library folder.
+  -->
+  <PropertyGroup Label="Documentation">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Warnings as errors">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1900;NU1801</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <!--
+    NuGet audit.
+    Fixed in this file so that an agent or pipeline variable cannot turn the audit off or narrow it: a project value beats an environment variable.
+  -->
+  <PropertyGroup Label="NuGet audit">
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+  </PropertyGroup>
+
+  <!--
+    StyleCop.Analyzers is OFF by default.
+    Why: no stable release handles C# 12 to 14 without false positives. The prerelease 1.3.82-beta handles this syntax and is the version shipped below.
+    Newer prereleases exist (1.3.98-beta); run your own build before you move to one. Enable it knowingly.
+    The StyleCop rules that contradict this guide are already preset to none in .editorconfig (rule TOOL-016), so enabling the package does not
+    conflict with this guide. stylecop.json (next to this file) carries the matching StyleCop settings; Rider and ReSharper users keep
+    "Read code style from StyleCop files" off (rule TOOL-022: when it is on, StyleCop settings override EditorConfig).
+    To enable: remove the comment markers around the ItemGroup below and restore.
+    PrivateAssets="all" keeps the analyzer out of the NuGet dependencies of your own packages.
+
+    <ItemGroup>
+      <PackageReference Include="StyleCop.Analyzers" Version="1.3.82-beta" PrivateAssets="all" />
+      <AdditionalFiles Include="$(MSBuildThisFileDirectory)stylecop.json" Link="stylecop.json" />
+    </ItemGroup>
+
+    Central Package Management: if the repository uses Directory.Packages.props with ManagePackageVersionsCentrally set to true,
+    the version moves there and the Version attribute must be removed from the PackageReference above (otherwise NuGet reports NU1008):
+      Directory.Packages.props:  <PackageVersion Include="StyleCop.Analyzers" Version="1.3.82-beta" />
+      this file:                 <PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" />
+    Pin an exact version and review it on every update; do not use a floating range for an analyzer that runs inside your build.
+  -->
+
+</Project>
