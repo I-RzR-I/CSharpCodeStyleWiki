@@ -1,0 +1,62 @@
+title: "[Rule] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a new rule, or make the case for changing or retiring an existing one.
+        A proposal is strongest when it cites a published source (Microsoft Learn, an analyzer page, a community style file or JetBrains documentation) and shows code.
+        Existing rules list their sources on [92-Sources](https://i-rzr-i.github.io/CSharpCodeStyleWiki/92-Sources/).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of proposal
+      options:
+        - New rule
+        - Change an existing rule
+        - Retire an existing rule
+        - Change a shipped setting or severity
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID
+      description: The rule you want to change or retire. Leave empty for a new rule.
+      placeholder: VAR-010
+    validations:
+      required: false
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The rule statement as you would write it, with its level (DO, DO NOT, CONSIDER or AVOID).
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The reason, and what happens in real code if the guide stays as it is.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to the published sources that support the proposal.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Correct and incorrect examples
+      render: csharp
+    validations:
+      required: false
+  - type: textarea
+    id: enforcement
+    attributes:
+      label: Enforcement
+      description: The analyzer ID or .editorconfig key that would check it, or "review only".
+    validations:
+      required: false

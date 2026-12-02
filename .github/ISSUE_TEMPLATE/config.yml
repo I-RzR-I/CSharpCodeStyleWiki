@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/I-RzR-I/CSharpCodeStyleWiki/discussions/categories/q-a
+    about: How a rule applies to your code, or a case the guide does not cover.
+  - name: Propose or challenge a rule
+    url: https://github.com/I-RzR-I/CSharpCodeStyleWiki/discussions/categories/rule-proposals
+    about: New rules, changes to existing rules and shipped settings, with sources.
