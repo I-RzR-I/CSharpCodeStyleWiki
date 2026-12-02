@@ -49,6 +49,7 @@ Other lookups:
 - A rule by ID, with its level, page, enforcing analyzer and config keys: [90-Rule-Cross-Reference.md](90-Rule-Cross-Reference.md).
 - Why a rule is the way it is: its **Why** paragraph.
 - What a term means: the [Glossary](#glossary).
+- A question the guide does not answer, or a case for changing a rule: [GitHub Discussions](https://github.com/I-RzR-I/CSharpCodeStyleWiki/discussions).
 
 ## Rule levels
 
@@ -256,6 +257,7 @@ Read 01 to 16 in order, or jump in with [Find what you need](#find-what-you-need
 
 - [90-Rule-Cross-Reference.md](90-Rule-Cross-Reference.md): one row per rule with its level, page, enforcing Roslyn, StyleCop and ReSharper IDs, and `.editorconfig` keys.
 - [92-Sources.md](92-Sources.md): every source key with its title, publisher and URL.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version, including new rules, changed severities and retired rules.
 
 ## Sample domain
 
