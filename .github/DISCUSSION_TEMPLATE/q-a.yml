@@ -1,0 +1,47 @@
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask how a rule applies to your code, or what the guide says about a case it does not cover.
+        Check the [Find what you need](https://i-rzr-i.github.io/CSharpCodeStyleWiki/#find-what-you-need) table and the [Rule Cross-Reference](https://i-rzr-i.github.io/CSharpCodeStyleWiki/90-Rule-Cross-Reference/) first.
+        Do not paste secrets, connection strings, internal hostnames or code you are not allowed to share.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID (if any)
+      description: For example NAM-200 or ERR-011. Leave empty if no rule seems to cover your case.
+      placeholder: NAM-200
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do you want to know?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code sample
+      description: A short, self-contained sample. It is formatted as C# automatically.
+      render: csharp
+    validations:
+      required: false
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Build or editor output
+      description: "The diagnostic line, if any (for example `error IDE1006: ...`). Remove local paths."
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: sdk
+    attributes:
+      label: SDK and IDE
+      description: Output of `dotnet --version`, and the IDE you use.
+      placeholder: 10.0.300, Visual Studio 2026
+    validations:
+      required: false
